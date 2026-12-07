@@ -41,7 +41,7 @@ public class AmazonPayNotification
 	public string? NotificationVersion { get; private set; }
 
 	/// <summary>The body as received.</summary>
-	public JObject Body { get; private set; } = new();
+	public Dictionary<string, dynamic> Body { get; private set; } = new();
 
 	/// <summary>Reads the body of a notification.</summary>
 	/// <param name="body">The raw request body.</param>
@@ -58,7 +58,7 @@ public class AmazonPayNotification
 
 		return new AmazonPayNotification
 		{
-			Body = envelope,
+			Body = envelope.ToObject<Dictionary<string, dynamic>>()!,
 			Type = (string?)envelope["Type"],
 			MessageId = (string?)envelope["MessageId"],
 			Timestamp = (string?)envelope["Timestamp"],
