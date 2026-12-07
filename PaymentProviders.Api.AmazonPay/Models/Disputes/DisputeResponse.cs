@@ -47,5 +47,5 @@ public class DisputeResponse
 
     /// <summary>Collection of merchants provided evidence</summary>
     [JsonProperty("merchantEvidences")]
-    public List<Dictionary<string, object>>? MerchantEvidences { get; set; }
+    public List<Dictionary<string, dynamic>>? MerchantEvidences { get; set; }
 }

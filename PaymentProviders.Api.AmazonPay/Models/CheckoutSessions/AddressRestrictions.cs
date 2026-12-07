@@ -13,5 +13,5 @@ public class AddressRestrictions
 
     /// <summary>Hash of country-level restrictions that determine which addresses should or should not be restricted.</summary>
     [JsonProperty("restrictions")]
-    public Dictionary<string, object>? Restrictions { get; set; }
+    public Dictionary<string, Restriction>? Restrictions { get; set; }
 }

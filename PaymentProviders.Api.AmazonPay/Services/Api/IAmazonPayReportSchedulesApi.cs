@@ -18,5 +18,5 @@ internal interface IAmazonPayReportSchedulesApi
     Task<ApiResponse<ReportSchedule>> Get(string reportScheduleId, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
 
     [Delete("/v2/report-schedules/{reportScheduleId}")]
-    Task<ApiResponse<Dictionary<string, object>>> Cancel(string reportScheduleId, [Body] Dictionary<string, object> request, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
+    Task<ApiResponse<Dictionary<string, dynamic>>> Cancel(string reportScheduleId, [Body] Dictionary<string, dynamic> request, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
 }

@@ -7,5 +7,5 @@ public class ContestDisputeRequest
 {
     /// <summary>Evidences provided by the merchant to contest the dispute.</summary>
     [JsonProperty("merchantEvidences")]
-    public List<Dictionary<string, object>>? MerchantEvidences { get; set; }
+    public List<Dictionary<string, dynamic>>? MerchantEvidences { get; set; }
 }
