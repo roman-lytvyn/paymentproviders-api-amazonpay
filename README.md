@@ -2,6 +2,7 @@
 
 [![pipeline status](https://img.shields.io/gitlab/pipeline-status/payments%2Fapi%2Famazonpay?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/amazonpay/-/pipelines)
 [![coverage](https://img.shields.io/gitlab/pipeline-coverage/payments%2Fapi%2Famazonpay?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/amazonpay/-/pipelines)
+[![endpoints](https://img.shields.io/endpoint?url=https%3A%2F%2Fgit.lytvyn.org%2Fapi%2Fv4%2Fprojects%2Fpayments%252Fapi%252Famazonpay%2Fjobs%2Fartifacts%2Fmain%2Fraw%2FTestResults%2Fendpoints.json%3Fjob%3Dintegration-tests)](https://git.lytvyn.org/payments/api/amazonpay/-/jobs/artifacts/main/raw/TestResults/endpoints.txt?job=integration-tests)
 [![NuGet version](https://img.shields.io/nuget/v/PaymentProviders.Api.AmazonPay)](https://www.nuget.org/packages/PaymentProviders.Api.AmazonPay)
 [![NuGet downloads](https://img.shields.io/nuget/dt/PaymentProviders.Api.AmazonPay)](https://www.nuget.org/packages/PaymentProviders.Api.AmazonPay)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](https://git.lytvyn.org/payments/api/amazonpay/-/blob/main/LICENSE)
@@ -203,15 +204,19 @@ var buyer = await client.Buyers.GetAsync("buyer-token", new AmazonPayRequestOpti
 Amazon Pay posts an Instant Payment Notification to the endpoint configured for the merchant account. A notification
 only names the object that changed, so read the object back with the API before you act on it. Amazon Pay may send a
 notification more than once: skip a `NotificationId` that you already handled. The client does not check the signature of
-the envelope.
+the envelope. `AmazonPayNotification` reads the envelope and the JSON text inside its `Message`; it is `null` when the
+envelope carries no message. Object types and notification types are the constants of
+`AmazonPayNotificationObjectTypes` and `AmazonPayNotificationTypes`; the states of a checkout session, charge permission,
+charge and refund are the constants of `CheckoutSessionStates`, `ChargePermissionStates`, `ChargeStates` and `RefundStates`.
 
 ```csharp
+using Newtonsoft.Json;
 using PaymentProviders.Api.AmazonPay.Webhooks;
 
 app.MapPost("/amazonpay/events", async (HttpRequest request) =>
 {
     using var reader = new StreamReader(request.Body);
-    var notification = AmazonPayNotification.Parse(await reader.ReadToEndAsync());
+    var notification = JsonConvert.DeserializeObject<AmazonPayNotification>(await reader.ReadToEndAsync());
 
     if (notification?.ObjectId == null)
         return Results.BadRequest();
@@ -258,6 +263,23 @@ The unit tests need no Amazon Pay account:
 ```
 dotnet test PaymentProviders.Api.AmazonPay.UnitTests
 ```
+
+The integration tests call the real Amazon Pay sandbox. Provide the sandbox public key ID, private key and store ID
+through the `AMAZONPAY_PUBLIC_KEY_ID`, `AMAZONPAY_PRIVATE_KEY` (or `AMAZONPAY_PRIVATE_KEY_BASE64`), `AMAZONPAY_STORE_ID`
+and `AMAZONPAY_REGION` environment variables (or a `key.json` file in the integration test project) and run:
+
+```
+dotnet test PaymentProviders.Api.AmazonPay.IntegrationTests
+```
+
+Without a sandbox key these tests are skipped. Calls that need a buyer who signed in, a Charge Permission or a partner
+account run when `AMAZONPAY_CHARGE_PERMISSION_ID` names an existing Charge Permission. Notification tests additionally need
+`AMAZONPAY_IPN_CHANNEL`, `WEBHOOK_INBOX_URL` and `WEBHOOK_INBOX_TOKEN`: the notification address is set in Seller Central
+and must point to the inbox channel.
+
+A run also writes `endpoints.txt` next to the test assembly: every endpoint of the client, marked as successful, as
+refused by Amazon Pay with the reason listed in `SandboxLimits.cs`, or as pending. The pipeline fails on an endpoint with
+neither a successful call nor a reason.
 
 ## License
 
