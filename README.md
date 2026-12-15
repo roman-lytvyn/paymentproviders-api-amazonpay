@@ -23,8 +23,11 @@ dotnet add package PaymentProviders.Api.AmazonPay
 
 ## Quick start
 
-A merchant has a public key ID and the private key of the key pair registered in Seller Central, and an account in one
-region. Create a checkout session:
+1. In Seller Central ([Europe](https://sellercentral-europe.amazon.com/), or the site of your region), open Integration >
+   Integration Central and create the key pair. Amazon shows the public key ID once the key is created; keep the private
+   key file. See [Get set up for integration](https://developer.amazon.com/docs/amazon-pay-checkout/get-set-up-for-integration.html).
+2. `storeId` is the Store ID shown on the same page. `AmazonPayRegions` is the region of the account.
+3. Create a checkout session:
 
 ```csharp
 using PaymentProviders.Api.AmazonPay;
