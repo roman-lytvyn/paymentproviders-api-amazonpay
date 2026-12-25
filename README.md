@@ -284,6 +284,12 @@ A run also writes `endpoints.txt` next to the test assembly: every endpoint of t
 refused by Amazon Pay with the reason listed in `SandboxLimits.cs`, or as pending. The pipeline fails on an endpoint with
 neither a successful call nor a reason.
 
+## Test coverage
+
+The client is covered by unit tests only. Its endpoints were not exercised against a live sandbox, and receiving real
+webhooks was not verified, because the Amazon Pay test account could not get a Store ID; the request was rejected as "unable to process your request". Request and response models follow the provider's published API
+specification, so expect to find differences when you run it against a real account, and please report them.
+
 ## License
 
 [MIT](LICENSE)
