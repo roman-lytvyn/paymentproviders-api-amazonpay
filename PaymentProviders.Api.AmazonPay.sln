@@ -1,0 +1,62 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PaymentProviders.Api.AmazonPay", "PaymentProviders.Api.AmazonPay\PaymentProviders.Api.AmazonPay.csproj", "{2DB0B5B2-13A1-5405-A9D0-3D64803DE527}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PaymentProviders.Api.AmazonPay.UnitTests", "PaymentProviders.Api.AmazonPay.UnitTests\PaymentProviders.Api.AmazonPay.UnitTests.csproj", "{AE26DA6E-68F7-5DD2-9D85-0951C15AF3D8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PaymentProviders.Api.AmazonPay.IntegrationTests", "PaymentProviders.Api.AmazonPay.IntegrationTests\PaymentProviders.Api.AmazonPay.IntegrationTests.csproj", "{A8CAD8E0-8848-4B47-915A-0F8C6A87D1F7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2DB0B5B2-13A1-5405-A9D0-3D64803DE527}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2DB0B5B2-13A1-5405-A9D0-3D64803DE527}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2DB0B5B2-13A1-5405-A9D0-3D64803DE527}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{2DB0B5B2-13A1-5405-A9D0-3D64803DE527}.Debug|x64.Build.0 = Debug|Any CPU
+		{2DB0B5B2-13A1-5405-A9D0-3D64803DE527}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{2DB0B5B2-13A1-5405-A9D0-3D64803DE527}.Debug|x86.Build.0 = Debug|Any CPU
+		{2DB0B5B2-13A1-5405-A9D0-3D64803DE527}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2DB0B5B2-13A1-5405-A9D0-3D64803DE527}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2DB0B5B2-13A1-5405-A9D0-3D64803DE527}.Release|x64.ActiveCfg = Release|Any CPU
+		{2DB0B5B2-13A1-5405-A9D0-3D64803DE527}.Release|x64.Build.0 = Release|Any CPU
+		{2DB0B5B2-13A1-5405-A9D0-3D64803DE527}.Release|x86.ActiveCfg = Release|Any CPU
+		{2DB0B5B2-13A1-5405-A9D0-3D64803DE527}.Release|x86.Build.0 = Release|Any CPU
+		{AE26DA6E-68F7-5DD2-9D85-0951C15AF3D8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AE26DA6E-68F7-5DD2-9D85-0951C15AF3D8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AE26DA6E-68F7-5DD2-9D85-0951C15AF3D8}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{AE26DA6E-68F7-5DD2-9D85-0951C15AF3D8}.Debug|x64.Build.0 = Debug|Any CPU
+		{AE26DA6E-68F7-5DD2-9D85-0951C15AF3D8}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{AE26DA6E-68F7-5DD2-9D85-0951C15AF3D8}.Debug|x86.Build.0 = Debug|Any CPU
+		{AE26DA6E-68F7-5DD2-9D85-0951C15AF3D8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AE26DA6E-68F7-5DD2-9D85-0951C15AF3D8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AE26DA6E-68F7-5DD2-9D85-0951C15AF3D8}.Release|x64.ActiveCfg = Release|Any CPU
+		{AE26DA6E-68F7-5DD2-9D85-0951C15AF3D8}.Release|x64.Build.0 = Release|Any CPU
+		{AE26DA6E-68F7-5DD2-9D85-0951C15AF3D8}.Release|x86.ActiveCfg = Release|Any CPU
+		{AE26DA6E-68F7-5DD2-9D85-0951C15AF3D8}.Release|x86.Build.0 = Release|Any CPU
+		{A8CAD8E0-8848-4B47-915A-0F8C6A87D1F7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A8CAD8E0-8848-4B47-915A-0F8C6A87D1F7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A8CAD8E0-8848-4B47-915A-0F8C6A87D1F7}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{A8CAD8E0-8848-4B47-915A-0F8C6A87D1F7}.Debug|x64.Build.0 = Debug|Any CPU
+		{A8CAD8E0-8848-4B47-915A-0F8C6A87D1F7}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{A8CAD8E0-8848-4B47-915A-0F8C6A87D1F7}.Debug|x86.Build.0 = Debug|Any CPU
+		{A8CAD8E0-8848-4B47-915A-0F8C6A87D1F7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A8CAD8E0-8848-4B47-915A-0F8C6A87D1F7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A8CAD8E0-8848-4B47-915A-0F8C6A87D1F7}.Release|x64.ActiveCfg = Release|Any CPU
+		{A8CAD8E0-8848-4B47-915A-0F8C6A87D1F7}.Release|x64.Build.0 = Release|Any CPU
+		{A8CAD8E0-8848-4B47-915A-0F8C6A87D1F7}.Release|x86.ActiveCfg = Release|Any CPU
+		{A8CAD8E0-8848-4B47-915A-0F8C6A87D1F7}.Release|x86.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
