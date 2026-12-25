@@ -82,7 +82,7 @@ public class ReportSchedulesTests : TestsBase
 		}
 		finally
 		{
-			var cancelled = await Api.ReportSchedules.CancelAsync(created.ReportScheduleId!, new Dictionary<string, dynamic>());
+			var cancelled = await Api.ReportSchedules.CancelAsync(created.ReportScheduleId!);
 			Assert.That(cancelled.IsSuccess, Is.True, Describe(cancelled));
 		}
 	}

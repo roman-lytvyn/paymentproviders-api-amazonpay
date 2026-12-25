@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.AmazonPay.Transport;
 
 namespace PaymentProviders.Api.AmazonPay.Models;
 
@@ -46,6 +47,6 @@ public class DisputeResponse
     public string? ReleaseEnvironment { get; set; }
 
     /// <summary>Collection of merchants provided evidence</summary>
-    [JsonProperty("merchantEvidences")]
-    public List<Dictionary<string, dynamic>>? MerchantEvidences { get; set; }
+    [JsonProperty("merchantEvidences", ItemConverterType = typeof(FreeFormMapConverter))]
+    public List<Dictionary<string, string>>? MerchantEvidences { get; set; }
 }

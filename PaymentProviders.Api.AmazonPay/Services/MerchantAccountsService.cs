@@ -17,10 +17,10 @@ public sealed partial class MerchantAccountsService
         _transport.SendAsync(_transport.MerchantAccountsApi.Register(request, _transport.Headers(requestOptions), cancellationToken));
 
     /// <summary>Updates a merchant account.</summary>
-    public Task<AmazonPayResponse<Dictionary<string, dynamic>>> UpdateAsync(string merchantAccountId, UpdateAmazonPayAccountRequest request, AmazonPayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
-        _transport.SendAsync(_transport.MerchantAccountsApi.Update(merchantAccountId, request, _transport.Headers(requestOptions), cancellationToken));
+    public Task<AmazonPayResponse> UpdateAsync(string merchantAccountId, UpdateAmazonPayAccountRequest request, AmazonPayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
+        _transport.SendEmptyAsync(_transport.MerchantAccountsApi.Update(merchantAccountId, request, _transport.Headers(requestOptions), cancellationToken));
 
     /// <summary>Closes a merchant account.</summary>
-    public Task<AmazonPayResponse<Dictionary<string, dynamic>>> DeleteAsync(string merchantAccountId, AmazonPayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
-        _transport.SendAsync(_transport.MerchantAccountsApi.Delete(merchantAccountId, _transport.Headers(requestOptions), cancellationToken));
+    public Task<AmazonPayResponse> DeleteAsync(string merchantAccountId, AmazonPayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
+        _transport.SendEmptyAsync(_transport.MerchantAccountsApi.Delete(merchantAccountId, _transport.Headers(requestOptions), cancellationToken));
 }

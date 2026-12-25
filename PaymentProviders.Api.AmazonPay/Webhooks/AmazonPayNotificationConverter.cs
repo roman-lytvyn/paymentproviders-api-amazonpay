@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.AmazonPay.Transport;
 using Newtonsoft.Json.Linq;
 
 namespace PaymentProviders.Api.AmazonPay.Webhooks;
@@ -31,7 +32,7 @@ internal sealed class AmazonPayNotificationConverter : JsonConverter<AmazonPayNo
 
 		return new AmazonPayNotification
 		{
-			Body = envelope.ToObject<Dictionary<string, dynamic>>()!,
+			Body = FreeFormMapConverter.From(envelope) ?? new Dictionary<string, string>(),
 			Type = (string?)envelope["Type"],
 			MessageId = (string?)envelope["MessageId"],
 			Timestamp = (string?)envelope["Timestamp"],

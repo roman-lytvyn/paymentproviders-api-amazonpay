@@ -42,25 +42,5 @@ public class AmazonPayNotification
 	public string? NotificationVersion { get; set; }
 
 	/// <summary>The body as received.</summary>
-	public Dictionary<string, dynamic> Body { get; set; } = new();
-}
-
-/// <summary>The kinds of object a notification is about.</summary>
-public static class AmazonPayNotificationObjectTypes
-{
-	public const string ChargePermission = "CHARGE_PERMISSION";
-
-	public const string Charge = "CHARGE";
-
-	public const string Refund = "REFUND";
-
-	public const string Chargeback = "CHARGEBACK";
-}
-
-/// <summary>The kinds of change a notification reports.</summary>
-public static class AmazonPayNotificationTypes
-{
-	public const string StateChange = "STATE_CHANGE";
-
-	public const string AttributeChange = "ATTRIBUTE_CHANGE";
+	public Dictionary<string, string> Body { get; set; } = new();
 }

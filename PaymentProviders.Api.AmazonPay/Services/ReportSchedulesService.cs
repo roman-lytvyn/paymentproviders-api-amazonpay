@@ -25,6 +25,6 @@ public sealed partial class ReportSchedulesService
         _transport.SendAsync(_transport.ReportSchedulesApi.Get(reportScheduleId, _transport.Headers(requestOptions), cancellationToken));
 
     /// <summary>Cancels a report schedule.</summary>
-    public Task<AmazonPayResponse<Dictionary<string, dynamic>>> CancelAsync(string reportScheduleId, Dictionary<string, dynamic> request, AmazonPayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
-        _transport.SendAsync(_transport.ReportSchedulesApi.Cancel(reportScheduleId, request, _transport.Headers(requestOptions), cancellationToken));
+    public Task<AmazonPayResponse> CancelAsync(string reportScheduleId, AmazonPayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
+        _transport.SendEmptyAsync(_transport.ReportSchedulesApi.Cancel(reportScheduleId, _transport.Headers(requestOptions), cancellationToken));
 }
