@@ -82,6 +82,8 @@ unit-tests:
 
 integration-tests:
   stage: build
+  allow_failure:
+    exit_codes: 77
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   # The tests share one sandbox merchant account, so pipelines take turns.
@@ -94,6 +96,14 @@ integration-tests:
     - |
       # Without sandbox credentials every test would be skipped and the job would still pass.
       if [ -z "$AMAZONPAY_PUBLIC_KEY_ID" ] || [ -z "$AMAZONPAY_PRIVATE_KEY_BASE64$AMAZONPAY_PRIVATE_KEY" ] || [ -z "$AMAZONPAY_STORE_ID" ]; then
+        none=1
+        for name in AMAZONPAY_PUBLIC_KEY_ID AMAZONPAY_PRIVATE_KEY_BASE64 AMAZONPAY_STORE_ID; do
+          if [ -n "$(printenv $name)" ]; then none=0; fi
+        done
+        if [ "$none" = 1 ]; then
+          echo "Integration tests skipped: no sandbox credentials are configured for this project"
+          exit 77
+        fi
         echo "Set the AMAZONPAY_PUBLIC_KEY_ID, AMAZONPAY_PRIVATE_KEY_BASE64 and AMAZONPAY_STORE_ID CI/CD variables to sandbox credentials"
         exit 1
       fi
